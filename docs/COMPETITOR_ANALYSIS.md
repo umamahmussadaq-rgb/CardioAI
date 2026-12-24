@@ -35,8 +35,6 @@ These are scope distinctions, not proof of market novelty. A broader literature 
 
 The intended educational/research users are biomedical engineering students, ECG signal-processing learners and researchers experimenting with PTB-XL. CardioAI aims to make a compact workflow for visualization, baseline classification, lead contribution inspection and controlled robustness analysis accessible in one interface.
 
-**Evidence still required:** interview at least five potential users and record their actual needs, feedback and observed task outcomes in [USER_TESTING_PLAN.md](USER_TESTING_PLAN.md). Do not treat this desk review as user validation.
-
 ## Sources
 
 - Stabenau and Waks, *BRAVEHEART: Open-source software for automated electrocardiographic and vectorcardiographic analysis*, Computer Methods and Programs in Biomedicine (2023): https://doi.org/10.1016/j.cmpb.2023.107798
