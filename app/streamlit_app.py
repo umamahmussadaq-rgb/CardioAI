@@ -311,13 +311,11 @@ if IMPORT_ERROR is not None:
     st.exception(IMPORT_ERROR)
     st.stop()
 
-if not DATASET_ROOT.exists():
-    st.error(f"PTB-XL dataset folder was not found: {DATASET_ROOT}")
-    st.info(
-        "Expected location: CardioAI/data/ptb-xl. "
-        "Check that the dataset folder is in the project directory."
-    )
-    st.stop()
+st.info(
+    "PTB-XL records are loaded from your local dataset when available. "
+    "On Streamlit Cloud, metadata and individual ECG waveforms are fetched "
+    "on demand from PhysioNet. The first record load may take longer."
+)
 
 if not MODEL_FILE.exists():
     st.warning(
