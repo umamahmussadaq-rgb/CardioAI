@@ -192,6 +192,26 @@ Current limitations:
 
 Potential future work includes realistic ECG artefact simulation, simultaneous multi-lead corruption, external-dataset evaluation, improved quality-aware modelling, and comparison with stronger time-series models.
 
+## Capstone documentation
+
+- [Software architecture and data flow](docs/ARCHITECTURE.md)
+- [Competitor analysis and product positioning](docs/COMPETITOR_ANALYSIS.md)
+- [Track B product report draft](docs/PRODUCT_REPORT_DRAFT.md)
+- [User-testing protocol and evidence sheet](docs/USER_TESTING_PLAN.md)
+- [Final completion checklist](docs/NEXT_STEPS.md)
+
+**User evaluation status:** The user-testing protocol is provided, but the five required real-user sessions have not yet been documented. No participant feedback or usability scores are claimed.
+
+## Python skills profile
+
+The course guideline requires one completed target and its link here:
+- [ ] HackerRank: Python (Basic) and Problem Solving (Basic) certificates; or
+- [ ] LeetCode: 30 Python problems, including 10 Medium; or
+- [ ] Exercism: 25 free-track Python exercises; or
+- [ ] Kaggle: 2 public notebooks with clear write-ups.
+
+**Profile/certificate link:** Pending completion. Add the real link after reaching one target.
+
 ## Screenshots
 
 Application screenshots can be added under `docs/images/` and embedded here once captured from the current running application. The repository documentation does not currently include image assets.
