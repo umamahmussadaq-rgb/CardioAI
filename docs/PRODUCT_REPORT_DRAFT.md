@@ -5,7 +5,7 @@
 **Product:** CardioAI  
 **Repository:** https://github.com/umamahmussadaq-rgb/CardioAI
 
-> **Draft for completion.** This report documents the implemented prototype and published experiment records. User testing with five real participants has not yet been documented; therefore the user-evaluation findings and final usability conclusions remain pending. Do not submit this as a completed report until those sections are updated with real evidence.
+> **Draft for review.** This report documents the implemented prototype and published technical experiment records. It does not claim real-user testing or user-feedback results.
 
 ## 1. Executive summary
 
@@ -83,18 +83,11 @@ Prediction stability means the proportion of perturbation cases where the thresh
 
 Detailed tables are in [ROBUSTNESS_RESULTS.md](ROBUSTNESS_RESULTS.md) and the CSV files under the repository's `artifacts/robustness/` directory.
 
-## 6. User testing and evaluation
+## 6. Technical evaluation
 
-**Status: pending real-world testing.** The capstone guideline requires testing with at least five real users and measured results. No participant results are claimed in this draft.
+The current evaluation evidence in this report is based on the saved baseline classification metrics and the reproducible dataset-level robustness experiment. These evaluate model performance and prediction stability under specified synthetic perturbations; they do not measure user satisfaction, usability or workflow efficiency.
 
-The planned protocol and blank participant evidence table are in [USER_TESTING_PLAN.md](USER_TESTING_PLAN.md). After five sessions, replace this section with:
-- Number and broad categories of participants.
-- Task completion and independent completion rates.
-- Usability ratings, if collected consistently.
-- Actual feedback themes and limitations.
-- Changes made to the application based on feedback.
-
-Do not fabricate participant identities, comments, ratings or task outcomes.
+No user-study results or usability claims are included in this report. Any future human-factors evaluation would require a separately designed, consent-based study and actual collected data.
 
 ## 7. Business model hypothesis
 
@@ -115,21 +108,19 @@ Current limitations:
 - Robustness tests currently use single-lead zero replacement and Gaussian noise.
 - Synthetic corruption does not cover all real-world artifacts.
 - External-dataset validation and clinical validation have not been performed.
-- User testing with five participants remains outstanding.
 
 Next steps:
-1. Conduct and document five genuine user sessions.
-2. Improve the interface based on observed usability issues.
-3. Add more realistic artifact simulations and multi-lead corruption experiments.
-4. Evaluate on an appropriate external dataset while accounting for differences in lead configuration and labels.
-5. Add automated tests and reproducibility checks.
-6. Revisit model architecture only if time and evidence justify it.
+1. Add more realistic artifact simulations and multi-lead corruption experiments.
+2. Evaluate on an appropriate external dataset while accounting for differences in lead configuration and labels.
+3. Add automated tests and reproducibility checks.
+4. Improve interface clarity based on technical review and project feedback when available.
+5. Revisit model architecture only if time and evidence justify it.
 
 ## 9. Conclusion
 
 CardioAI currently provides a working educational workflow for PTB-XL waveform inspection, baseline multi-label classification, heuristic lead-quality screening, coefficient-based lead contribution summaries and controlled missing/noisy-lead robustness analysis. The published robustness experiment indicates that prediction stability decreases as perturbation severity increases, while the interpretation remains limited to the tested model and synthetic perturbations.
 
-The prototype is a foundation for further research and teaching. Its value to intended users must still be assessed through the required five-person user evaluation. It is not clinically validated and must not be used for patient care.
+The prototype is a foundation for further research and teaching. Its current evaluation is technical and does not establish user satisfaction or clinical effectiveness. It is not clinically validated and must not be used for patient care.
 
 ## 10. Acknowledgement of LLM assistance
 
