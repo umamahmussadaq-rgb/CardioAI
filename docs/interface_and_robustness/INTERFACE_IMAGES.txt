@@ -1,0 +1,27 @@
+# CardioAI interface screenshots
+
+This folder is intended to hold the application interface screenshots captured during local testing.
+
+## Screenshot inventory
+
+| File | Module / view |
+|---|---|
+| `01_ecg_analysis_overview.webp` | ECG Analysis overview |
+| `02_ecg_analysis_waveforms.webp` | 12-lead ECG waveform plots |
+| `03_signal_quality_overview.webp` | Per-lead signal screening table |
+| `04_signal_quality_variation_chart.webp` | Signal variation by lead |
+| `05_classification_results.webp` | Baseline model classification |
+| `06_explainability_table.webp` | Lead-wise coefficient contribution table |
+| `07_explainability_chart.webp` | Relative lead contribution chart |
+| `08_robustness_controls.webp` | Robustness experiment controls |
+| `09_robustness_summary.webp` | Robustness experiment summary |
+| `10_robustness_score_changes.webp` | Score changes by perturbation |
+
+The image files themselves still need to be added to this directory. This text file is an inventory, not an image archive.
+
+## Robustness data
+
+- `../robustness/cardioai_robustness_record_2.csv`: 72 perturbation scenarios for ECG record 2.
+- `../robustness/cardioai_robustness_details_record_2.csv`: class-level score changes for the same experiment; upload this original CSV separately.
+
+These are record-specific experimental outputs, not aggregate model performance or clinical validation.
