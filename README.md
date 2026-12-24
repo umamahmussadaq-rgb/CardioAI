@@ -197,10 +197,7 @@ Potential future work includes realistic ECG artefact simulation, simultaneous m
 - [Software architecture and data flow](docs/ARCHITECTURE.md)
 - [Competitor analysis and product positioning](docs/COMPETITOR_ANALYSIS.md)
 - [Track B product report draft](docs/PRODUCT_REPORT_DRAFT.md)
-- [User-testing protocol and evidence sheet](docs/USER_TESTING_PLAN.md)
 - [Final completion checklist](docs/NEXT_STEPS.md)
-
-**User evaluation status:** The user-testing protocol is provided, but the five required real-user sessions have not yet been documented. No participant feedback or usability scores are claimed.
 
 ## Python skills profile
 
