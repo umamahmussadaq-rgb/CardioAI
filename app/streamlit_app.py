@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 import plotly.graph_objects as go
+import plotly.express as px
 from plotly.subplots import make_subplots
 
 
@@ -235,54 +236,50 @@ def classify_signal(signal, bundle):
 
 def calculate_lead_contributions(signal, bundle):
     """
-    Approximate lead-wise contribution using absolute logistic-regression
-    coefficient magnitudes grouped by the 11 features per lead.
-
-    This is a coefficient-based global/local proxy, not attention or
-    causal attribution.
+    Approximate lead-wise contribution using standardized feature values
+    and absolute Logistic Regression coefficients. This is a proxy, not
+    attention, causal attribution, or clinical importance.
     """
     model = bundle["model"]
     features = np.asarray(
         extract_ecg_features(signal), dtype=float
     ).reshape(1, -1)
 
-    estimator = model
-    if hasattr(model, "estimators_"):
-        estimators = [
-            est for est in model.estimators_
-            if hasattr(est, "coef_")
-        ]
-        if not estimators:
-            raise ValueError("No coefficient-based estimators found.")
-        coefficients = np.vstack([
-            np.asarray(est.coef_).reshape(-1)
-            for est in estimators
-        ])
-        coefficient_strength = np.mean(np.abs(coefficients), axis=0)
-    elif hasattr(estimator, "coef_"):
-        coefficient_strength = np.mean(
-            np.abs(np.asarray(estimator.coef_)), axis=0
-        )
-    else:
-        raise ValueError(
-            "The saved model does not expose coefficients for this "
-            "explainability method."
-        )
+    if not hasattr(model, "named_steps"):
+        raise ValueError("Expected the saved sklearn Pipeline model.")
 
-    if len(coefficient_strength) != len(features[0]):
-        raise ValueError(
-            "Coefficient count does not match extracted feature count."
-        )
+    scaler = model.named_steps.get("scaler")
+    classifier = model.named_steps.get("classifier")
+    if scaler is None or classifier is None:
+        raise ValueError("Pipeline must contain scaler and classifier steps.")
 
-    # 11 features are extracted per lead in the current baseline.
+    scaled_features = scaler.transform(features)[0]
+
+    if not hasattr(classifier, "estimators_"):
+        raise ValueError("Classifier does not expose One-vs-Rest estimators.")
+
+    estimators = [
+        estimator for estimator in classifier.estimators_
+        if hasattr(estimator, "coef_")
+    ]
+    if not estimators:
+        raise ValueError("No coefficient-based estimators were found.")
+
+    coefficients = np.vstack([
+        np.asarray(estimator.coef_).reshape(-1)
+        for estimator in estimators
+    ])
+    coefficient_strength = np.mean(np.abs(coefficients), axis=0)
+
+    if len(coefficient_strength) != len(scaled_features):
+        raise ValueError("Coefficient count does not match feature count.")
+
+    if len(coefficient_strength) % 12 != 0:
+        raise ValueError("Expected an equal number of features for 12 leads.")
+
     features_per_lead = len(coefficient_strength) // 12
-    if features_per_lead * 12 != len(coefficient_strength):
-        raise ValueError(
-            "Expected an equal number of features for each of 12 leads."
-        )
-
     contribution = (
-        np.abs(features[0]) * coefficient_strength
+        np.abs(scaled_features) * coefficient_strength
     ).reshape(12, features_per_lead).sum(axis=1)
 
     total = float(contribution.sum())
@@ -528,15 +525,14 @@ elif page == "Robustness Testing":
                 )
 
                 st.plotly_chart(
-                    go.Figure(
-                        go.Bar(
-                            x=summary_df["Lead"],
-                            y=summary_df["Mean absolute score change"],
-                            color=summary_df["Scenario"],
-                            barmode="group",
-                        )
-                    ).update_layout(
+                    px.bar(
+                        summary_df,
+                        x="Lead",
+                        y="Mean absolute score change",
+                        color="Scenario",
+                        barmode="group",
                         title="Mean absolute score change by perturbation",
+                    ).update_layout(
                         xaxis_title="Lead",
                         yaxis_title="Mean absolute score change",
                     ),
