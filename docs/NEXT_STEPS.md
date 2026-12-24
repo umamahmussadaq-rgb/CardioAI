@@ -1,19 +1,15 @@
 # CardioAI Capstone — Final Completion Checklist
 
-This checklist distinguishes repository work from activities that require real-world participation or personal completion.
+This checklist distinguishes completed repository documentation from remaining project-owner tasks.
 
 ## Repository documentation added
 
 - [x] Competitor desk-research comparison: [COMPETITOR_ANALYSIS.md](COMPETITOR_ANALYSIS.md)
 - [x] Software architecture and Mermaid diagram: [ARCHITECTURE.md](ARCHITECTURE.md)
 - [x] Product report draft: [PRODUCT_REPORT_DRAFT.md](PRODUCT_REPORT_DRAFT.md)
-- [x] Five-person user-testing protocol and blank evidence sheet: [USER_TESTING_PLAN.md](USER_TESTING_PLAN.md)
 
 ## Still requires the project owner's real input
 
-- [ ] Conduct five real user-testing sessions and complete the evidence sheet.
-- [ ] Replace the pending user-testing section in the report with measured results.
-- [ ] Confirm the business-model hypothesis with actual potential-user feedback.
 - [ ] Complete one instructor-approved Python skills-profile target and add its real public link to README.
 - [ ] Capture genuine screenshots from the running application and add them under `docs/images/`.
 - [ ] Export the completed 4–6 page product report to PDF and upload it to the course submission portal.
